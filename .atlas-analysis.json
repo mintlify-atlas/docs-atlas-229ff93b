@@ -1,0 +1,127 @@
+{
+  "projectType": "saas",
+  "projectName": "YouTube Automation Agent",
+  "projectDescription": "Fully automated YouTube channel management with AI agents that creates, optimizes, and publishes videos 24/7",
+  "theme": "almond",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/ai-agents",
+              "features/content-strategy",
+              "features/script-writer",
+              "features/thumbnail-designer",
+              "features/seo-optimizer",
+              "features/publishing-scheduler",
+              "features/analytics-optimization"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/getting-api-keys",
+              "configuration/environment-variables",
+              "configuration/ai-providers",
+              "configuration/youtube-setup"
+            ]
+          },
+          {
+            "group": "Usage Guides",
+            "pages": [
+              "guides/first-video",
+              "guides/automation-schedule",
+              "guides/manual-operations",
+              "guides/dashboard"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/local",
+              "deployment/vps",
+              "deployment/cloud"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/customization",
+              "advanced/custom-content-types",
+              "advanced/multiple-channels",
+              "advanced/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "REST API",
+            "pages": [
+              "api/overview",
+              "api/health",
+              "api/generate",
+              "api/schedule",
+              "api/analytics",
+              "api/publish"
+            ]
+          },
+          {
+            "group": "Agents",
+            "pages": [
+              "api/agents/content-strategy",
+              "api/agents/script-writer",
+              "api/agents/thumbnail-designer",
+              "api/agents/seo-optimizer",
+              "api/agents/production-management",
+              "api/agents/publishing-scheduling",
+              "api/agents/analytics-optimization"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "7 specialized AI agents for complete automation",
+    "Support for OpenAI and Google Gemini (free tier available)",
+    "Automated content strategy with YouTube trend analysis",
+    "AI-powered script writing with multiple templates",
+    "Automatic thumbnail generation with A/B testing",
+    "SEO optimization with keyword research",
+    "Automated scheduling and publishing to YouTube",
+    "Performance analytics and optimization",
+    "Web dashboard for monitoring and control",
+    "Cron-based daily automation scheduler"
+  ],
+  "publicApiSurface": [
+    "POST /generate - Generate new content",
+    "GET /health - Health check endpoint",
+    "GET /analytics - Retrieve channel analytics",
+    "GET /schedule - View upcoming content schedule",
+    "POST /publish/:contentId - Manually publish content",
+    "ContentStrategyAgent.generateContentStrategy()",
+    "ScriptWriterAgent.generateScript()",
+    "ThumbnailDesignerAgent.generateThumbnail()",
+    "SEOOptimizerAgent.optimize()",
+    "ProductionManagementAgent.processContent()",
+    "PublishingSchedulingAgent.publishContent()",
+    "AnalyticsOptimizationAgent.getRecentAnalytics()"
+  ]
+}
