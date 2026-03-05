@@ -1,0 +1,268 @@
+---
+title: 'AI Agent System Overview'
+description: 'Learn about the 7 specialized AI agents that power the YouTube Automation platform'
+icon: 'robot'
+---
+
+## Introduction
+
+The YouTube Automation Agent uses a **multi-agent architecture** where seven specialized AI agents work together to automate your entire YouTube content pipeline. Each agent has a specific role and communicates with others to create a seamless automation workflow.
+
+<Card title="Why Multi-Agent Architecture?" icon="sitemap">
+  By dividing responsibilities among specialized agents, the system achieves:
+  - **Parallel Processing**: Multiple agents work simultaneously
+  - **Expert Focus**: Each agent masters its specific domain
+  - **Scalability**: Add or modify agents without affecting others
+  - **Reliability**: Isolated failures don't crash the entire system
+</Card>
+
+## The Seven Agents
+
+<CardGroup cols={2}>
+  <Card title="Content Strategy Agent" icon="lightbulb" href="/features/content-strategy">
+    Analyzes trends, competitors, and generates data-driven content strategies
+  </Card>
+  
+  <Card title="Script Writer Agent" icon="pen" href="/features/script-writer">
+    Creates engaging, structured video scripts optimized for your audience
+  </Card>
+  
+  <Card title="Thumbnail Designer Agent" icon="image" href="/features/thumbnail-designer">
+    Generates eye-catching thumbnails designed for high click-through rates
+  </Card>
+  
+  <Card title="SEO Optimizer Agent" icon="chart-line" href="/features/seo-optimizer">
+    Optimizes titles, descriptions, tags, and metadata for maximum discoverability
+  </Card>
+  
+  <Card title="Production Management Agent" icon="film">
+    Orchestrates video production, generates AI visuals, audio, and captions
+  </Card>
+  
+  <Card title="Publishing Scheduler Agent" icon="calendar" href="/features/publishing-scheduler">
+    Schedules and publishes videos at optimal times for maximum views
+  </Card>
+  
+  <Card title="Analytics Optimization Agent" icon="chart-bar" href="/features/analytics-optimization">
+    Monitors performance and provides actionable insights for improvement
+  </Card>
+</CardGroup>
+
+## Agent Workflow
+
+Here's how the agents collaborate in the content creation pipeline:
+
+<Steps>
+  <Step title="Strategy Generation">
+    The **Content Strategy Agent** analyzes trends and competitor data to identify winning topics
+  </Step>
+  
+  <Step title="Script Creation">
+    The **Script Writer Agent** generates a complete video script based on the strategy
+  </Step>
+  
+  <Step title="Visual Design">
+    The **Thumbnail Designer Agent** creates compelling thumbnail designs
+  </Step>
+  
+  <Step title="SEO Optimization">
+    The **SEO Optimizer Agent** generates optimized titles, descriptions, and tags
+  </Step>
+  
+  <Step title="Production">
+    The **Production Management Agent** generates video content, audio narration, and captions
+  </Step>
+  
+  <Step title="Scheduling">
+    The **Publishing Scheduler Agent** queues the video for publication at the optimal time
+  </Step>
+  
+  <Step title="Monitoring">
+    The **Analytics Optimization Agent** tracks performance and provides improvement insights
+  </Step>
+</Steps>
+
+## Agent Architecture
+
+Each agent follows a consistent architecture pattern:
+
+```javascript
+class Agent {
+  constructor(db, credentials) {
+    this.db = db;                    // Database connection
+    this.credentials = credentials;   // API credentials
+    this.logger = new Logger(name);  // Logging system
+  }
+  
+  async initialize() {
+    // Setup and initialization logic
+  }
+  
+  async execute() {
+    // Core agent functionality
+  }
+}
+```
+
+### Key Components
+
+<AccordionGroup>
+  <Accordion title="Database Integration">
+    All agents share access to a centralized database for:
+    - Storing generated content
+    - Tracking workflow state
+    - Historical performance data
+    - Cross-agent communication
+  </Accordion>
+  
+  <Accordion title="Credential Management">
+    Agents securely access API credentials for:
+    - YouTube Data API
+    - YouTube Analytics API
+    - OpenAI API (for AI generation)
+    - DALL-E API (for image generation)
+  </Accordion>
+  
+  <Accordion title="Logging System">
+    Each agent has its own logger that:
+    - Tracks all operations
+    - Records errors and warnings
+    - Provides real-time status updates
+    - Enables debugging and monitoring
+  </Accordion>
+</AccordionGroup>
+
+## Agent Communication
+
+Agents communicate through a **shared database** and **event system**:
+
+```javascript
+// Content Strategy Agent generates strategy
+const strategy = await contentStrategyAgent.generateContentStrategy();
+await db.saveContentStrategy(strategy);
+
+// Script Writer Agent retrieves strategy
+const strategy = await db.getLatestStrategy();
+const script = await scriptWriterAgent.generateScript(strategy);
+
+// Next agent in pipeline retrieves script...
+```
+
+<Note>
+  This loosely-coupled architecture allows agents to work independently while maintaining a cohesive workflow.
+</Note>
+
+## Performance Optimization
+
+The multi-agent system includes several performance optimizations:
+
+### Parallel Execution
+
+Multiple independent agents can run simultaneously:
+
+```javascript
+// Run independent agents in parallel
+const [strategy, trends, competitors] = await Promise.all([
+  contentStrategyAgent.generateContentStrategy(),
+  contentStrategyAgent.fetchYouTubeTrends(),
+  contentStrategyAgent.analyzeCompetitors()
+]);
+```
+
+### Caching & Memoization
+
+Agents cache frequently accessed data:
+- Trend analysis results (refreshed periodically)
+- Keyword performance data
+- Template libraries
+- Historical analytics
+
+### Error Handling
+
+Each agent implements robust error handling:
+
+```javascript
+try {
+  const result = await agent.execute();
+  return result;
+} catch (error) {
+  logger.error('Agent execution failed:', error);
+  // Implement fallback logic or retry
+  return await agent.executeWithFallback();
+}
+```
+
+## Extending the System
+
+The modular architecture makes it easy to add new agents:
+
+<Steps>
+  <Step title="Create Agent Class">
+    Extend the base agent pattern with your specialized functionality
+  </Step>
+  
+  <Step title="Implement Core Methods">
+    Define `initialize()` and `execute()` methods
+  </Step>
+  
+  <Step title="Register with Orchestrator">
+    Add your agent to the main orchestration system
+  </Step>
+  
+  <Step title="Configure Database Schema">
+    Add any new tables or fields needed for your agent
+  </Step>
+</Steps>
+
+## Monitoring & Debugging
+
+All agents provide detailed logging and status information:
+
+```javascript
+// Agent logs provide real-time insights
+[ContentStrategy] Initializing Content Strategy Agent...
+[ContentStrategy] Identified 50 trending topics
+[ContentStrategy] Generated strategy for: AI Technology Trends
+[ScriptWriter] Generating script for: AI Technology Trends
+[ScriptWriter] Script generated: 8:45 duration
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Agent Independence">
+    Design agents to be self-contained with minimal dependencies on other agents
+  </Accordion>
+  
+  <Accordion title="Idempotency">
+    Ensure agents can safely re-run operations without side effects
+  </Accordion>
+  
+  <Accordion title="Graceful Degradation">
+    Implement fallback behavior when external APIs fail
+  </Accordion>
+  
+  <Accordion title="Resource Management">
+    Clean up resources (file handles, API connections) in all code paths
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Content Strategy" icon="lightbulb" href="/features/content-strategy">
+    Learn how the Content Strategy Agent identifies winning topics
+  </Card>
+  
+  <Card title="Script Writer" icon="pen" href="/features/script-writer">
+    Explore the Script Writer Agent's template system
+  </Card>
+  
+  <Card title="Configuration" icon="gear" href="/configuration/getting-api-keys">
+    Configure your agents with API credentials
+  </Card>
+  
+  <Card title="API Reference" icon="code" href="/api/agents/content-strategy">
+    View complete API documentation for all agents
+  </Card>
+</CardGroup>
